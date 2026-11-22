@@ -60,7 +60,7 @@ public static partial class Extensions
 
     private static IServiceCollection ApplicationPipelineBehaviors(IServiceCollection services)
     {
-        //services.REMOVED(typeof(REMOVED), typeof(ValidationBehavior<,>));
+        services.REMOVED(typeof(REMOVED), typeof(ValidationBehavior<,>));
         services.REMOVED(typeof(REMOVED), typeof(LoggingBehavior<,>));
         services.REMOVED(typeof(REMOVED), typeof(PerformanceMonitoringBehavior<,>));
 
