@@ -72,6 +72,21 @@ public static class FluentConfiguration
             _interfaceConfiguration
             );
 
+        var applicationIdentityAssembly = Assembly.Load($"{Constants.SOLUTION_NAME}.Application.Identity");
+        var identityDtos = applicationIdentityAssembly
+            .GetTypes()
+            .Where(t => t.IsClass
+                && t.Namespace != null
+                && t.Namespace.Contains($"{Constants.SOLUTION_NAME}.Application.Identity.Dtos")
+                && t.Name.EndsWith("Dto"));
+
+        builder.ExportAsInterfaces(
+           identityDtos
+           .OrderBy(i => i.Name)
+           .ToArray(),
+           _interfaceConfiguration
+           );
+
         builder.ExportAsInterfaces(
             Assembly.GetAssembly(typeof(Domain._Grid.PagingResult<>)).ExportedTypes
             .Where(i => i.Namespace.StartsWith($"{Constants.SOLUTION_NAME}.Domain._Grid") && i.IsClass)

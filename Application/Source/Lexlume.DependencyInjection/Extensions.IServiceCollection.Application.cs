@@ -1,8 +1,9 @@
 ﻿using FluentValidation;
-using Lexlume.Application;
 using Lexlume.Application.BusinessLogic._Behaviors;
+using Lexlume.Common;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
+using System.Reflection;
 
 namespace Lexlume.DependencyInjection;
 
@@ -10,7 +11,7 @@ public static partial class Extensions
 {
     private static IServiceCollection ApplicationServices(this IServiceCollection services)
     {
-        var assembly = typeof(IApplicationAssemblyMarker).Assembly;
+        var assembly = Assembly.Load($"{Constants.SOLUTION_NAME}.Application");
 
         services.AddLogging();
         services.AddMediatR(config => config.RegisterServicesFromAssembly(assembly));
