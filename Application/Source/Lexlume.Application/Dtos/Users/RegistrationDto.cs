@@ -1,5 +1,6 @@
 ﻿using Lexlume.Application.Identity.Interfaces;
 using Lexlume.Domain.Entities.Application;
+using Lexlume.Domain.Enums;
 using System.ComponentModel.DataAnnotations;
 
 namespace Lexlume.Application.Dtos.Users;
@@ -30,5 +31,6 @@ public class RegistrationDto
         user.Email = Email;
         user.Password = userManager.HashPassword(Password);
         user.DateOfBirth = DateOfBirth;
+        user.SystemRoleId = eSystemRole.Studnet;
     }
 }
