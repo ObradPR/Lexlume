@@ -46,3 +46,21 @@ form {
 .input-group-text img {
   height: 25px;
 }
+
+.error-page-container {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: sans-serif;
+}
+.error-page-container h1 {
+  font-size: 5rem;
+  margin: 0;
+}
+.error-page-container p {
+  font-size: 1.5rem;
+  opacity: 0.75;
+}
