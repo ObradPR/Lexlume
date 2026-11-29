@@ -27,7 +27,7 @@ export class AuthService {
   ) {}
 
   onSuccessfullAuthentication() {
-    this.toastService.success("Successfully authenticated");
+    this.toastService.success("Successfully authenticated.");
     this.hasLoadedCurrentUser.set(false);
     this.router.navigateByUrl(RouteConstants.ROUTE_HOME);
   }

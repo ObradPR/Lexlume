@@ -9,6 +9,7 @@ export enum ToastType {
 }
 
 export interface ToastMessage {
+  id: string;
   message: string;
   type: ToastType;
 }
@@ -17,17 +18,49 @@ export interface ToastMessage {
   providedIn: "root",
 })
 export class ToastService {
-  private readonly _toast = signal<ToastMessage | null>(null);
+  private readonly _toasts = signal<ToastMessage[]>([]);
+  readonly toasts = this._toasts.asReadonly();
 
-  readonly toast = this._toast.asReadonly();
+  private readonly _queue: ToastMessage[] = [];
 
-  private show(message: string, type: ToastType = ToastType.Info): void {
-    this._toast.set({ message, type });
+  private readonly MAX_VISIBLE_TOASTS = 3;
+  private readonly TOAST_DURATION = 2000;
+
+  // methods
+
+  private show(message: string, type: ToastType): void {
+    const toast: ToastMessage = {
+      id: crypto.randomUUID(),
+      message,
+      type,
+    };
+
+    if (this._toasts().length < this.MAX_VISIBLE_TOASTS) {
+      this.addToast(toast);
+    } else {
+      this._queue.push(toast);
+    }
+  }
+
+  private addToast(toast: ToastMessage): void {
+    this._toasts.update((toasts) => [...toasts, toast]);
 
     setTimeout(() => {
-      this._toast.set(null);
-    }, 2000);
+      this.removeToast(toast.id);
+    }, this.TOAST_DURATION);
   }
+
+  private removeToast(id: string): void {
+    this._toasts.update((toasts) => toasts.filter((toast) => toast.id !== id));
+
+    const nextToast = this._queue.shift();
+
+    if (nextToast) {
+      this.addToast(nextToast);
+    }
+  }
+
+  // methods - general
 
   success(message?: string): void {
     this.show(message || Constants.SUCCESS_MESSAGE, ToastType.Success);

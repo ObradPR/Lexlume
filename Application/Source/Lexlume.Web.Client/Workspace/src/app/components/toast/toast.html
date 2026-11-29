@@ -1,7 +1,7 @@
-@if (toastService.toast(); as toast) {
-  <div class="toast-container">
+<div class="toast-container">
+  @for (toast of toastService.toasts(); track toast.id) {
     <div class="toast-message" [ngClass]="'bg-' + toast.type">
       {{ toast.message }}
     </div>
-  </div>
-}
+  }
+</div>
