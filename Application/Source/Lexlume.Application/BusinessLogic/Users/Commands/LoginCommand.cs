@@ -1,4 +1,5 @@
 ﻿using Lexlume.Application.Dtos.Users;
+using Lexlume.Application.Identity.Dtos;
 using Lexlume.Application.Identity.Interfaces;
 using Lexlume.Common.Resources;
 using Lexlume.Domain.Common;
@@ -22,7 +23,7 @@ public class LoginCommand(LoginDto user) : IRequest<ResponseWrapper<Authenticate
 
             var verifyError = new Error(nameof(request.User), ResourceValidation.Wrong_Credentials);
 
-            if (model == null)
+            if (model is null)
                 return new(verifyError);
 
             if (!userManager.VerifyPassword(request.User.Password, model.Password))
