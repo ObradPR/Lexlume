@@ -1,49 +1,47 @@
-import { Injectable } from "@angular/core";
+import { Injectable, signal } from "@angular/core";
 import { Constants } from "../constants";
+
+export enum ToastType {
+  Success = "success",
+  Warning = "warning",
+  Danger = "danger",
+  Info = "info",
+}
+
+export interface ToastMessage {
+  message: string;
+  type: ToastType;
+}
 
 @Injectable({
   providedIn: "root",
 })
 export class ToastService {
-  constructor() {}
+  private readonly _toast = signal<ToastMessage | null>(null);
 
-  showSuccess(title?: string, message?: string) {
-    // this.messageService.add({
-    //   severity: "success",
-    //   summary: title || Constants.SUCCESS,
-    //   detail: message || Constants.SUCCESS_MESSAGE,
-    // });
+  readonly toast = this._toast.asReadonly();
+
+  private show(message: string, type: ToastType = ToastType.Info): void {
+    this._toast.set({ message, type });
+
+    setTimeout(() => {
+      this._toast.set(null);
+    }, 2000);
   }
 
-  showInfo(title: string, message: string) {
-    // this.messageService.add({
-    //   severity: "info",
-    //   summary: title,
-    //   detail: message,
-    // });
+  success(message?: string): void {
+    this.show(message || Constants.SUCCESS_MESSAGE, ToastType.Success);
   }
 
-  showWarning(title: string, message: string) {
-    // this.messageService.add({
-    //   severity: "warn",
-    //   summary: title,
-    //   detail: message,
-    // });
+  warning(message?: string): void {
+    this.show(message || Constants.WARNING_MESSAGE, ToastType.Warning);
   }
 
-  showError(title?: string, message?: string) {
-    // this.messageService.add({
-    //   severity: "error",
-    //   summary: title || Constants.ERROR_SERVER,
-    //   detail: message || Constants.ERROR_SERVER_MESSAGE,
-    // });
+  danger(message?: string): void {
+    this.show(message || Constants.DANGER_MESSAGE, ToastType.Danger);
   }
 
-  showFormError() {
-    // this.messageService.add({
-    //   severity: "error",
-    //   summary: Constants.FAILED,
-    //   detail: Constants.FAILED_INPUT_MESSAGE,
-    // });
+  info(message?: string): void {
+    this.show(message || Constants.INFO_MESSAGE, ToastType.Info);
   }
 }

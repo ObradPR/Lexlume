@@ -9,6 +9,7 @@ import { BaseValidation } from "../../../components/_base/base-validation";
 import { ValidationDirective } from "../../../directives/validation.directive";
 import { AuthService } from "../../../services/auth.service";
 import { LoaderService } from "../../../services/loader.service";
+import { ToastService } from "../../../services/toast.service";
 
 @Component({
   selector: "app-register",
@@ -27,6 +28,7 @@ export class Register extends BaseValidation implements OnInit {
 
     private loaderService: LoaderService,
     private authService: AuthService,
+    private toastService: ToastService,
 
     private authController: AuthController,
   ) {
@@ -61,7 +63,10 @@ export class Register extends BaseValidation implements OnInit {
       .then((_) => {
         if (_?.isSuccess) this.authService.onSuccessfullAuthentication();
       })
-      .catch((ex) => this.setErrors(ex))
+      .catch((ex) => {
+        this.toastService.warning();
+        this.setErrors(ex);
+      })
       .finally(() => this.loaderService.hidePageLoader());
   }
 

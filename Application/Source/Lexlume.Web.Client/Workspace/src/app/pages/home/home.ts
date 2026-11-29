@@ -8,5 +8,5 @@ import { AuthService } from "../../services/auth.service";
   styleUrl: "./home.css",
 })
 export class Home {
-  constructor(public authService: AuthService) {}
+  constructor(protected authService: AuthService) {}
 }
