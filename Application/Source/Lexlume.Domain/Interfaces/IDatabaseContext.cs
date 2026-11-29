@@ -11,6 +11,8 @@ public interface IDatabaseContext
 
     DbSet<User> Users { get; set; }
 
+    DbSet<UserActivityLog> UserActivityLogs { get; set; }
+
     // methods
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
