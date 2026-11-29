@@ -1,12 +1,12 @@
+import { HttpErrorResponse } from "@angular/common/http";
 import { computed, Injectable, signal } from "@angular/core";
 import { Router } from "@angular/router";
+import { catchError, finalize, map, Observable, of, tap, throwError } from "rxjs";
+import { AuthController, UserController } from "../_generated/services";
 import { RouteConstants } from "../constants";
+import { LoaderService } from "./loader.service";
 import { ToastService } from "./toast.service";
 import { IAuthenticatedUserDto } from "../_generated/interfaces";
-import { AuthController, UserController } from "../_generated/services";
-import { LoaderService } from "./loader.service";
-import { catchError, finalize, map, Observable, of, tap, throwError } from "rxjs";
-import { HttpErrorResponse } from "@angular/common/http";
 
 @Injectable({
   providedIn: "root",

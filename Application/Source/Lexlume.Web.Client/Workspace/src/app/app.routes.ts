@@ -36,7 +36,7 @@ export const routes: Routes = [
       {
         path: RouteConstants.ROUTE_LOG_IN,
         title: RouteConstants.TITLE_LOG_IN,
-        loadComponent: () => import("./pages/auth/register/register").then((_) => _.Register), // currently while we test auth guard
+        loadComponent: () => import("./pages/auth/log-in/log-in").then((_) => _.LogIn),
       },
     ],
   },
