@@ -23,6 +23,46 @@ namespace Lexlume.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Lexlume.Domain.Entities.Application.EnglishVocabulary", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("CreatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("DeletedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<long>("LastChangeBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("LastChangeOn")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("DeletedBy");
+
+                    b.HasIndex("IsActive")
+                        .HasFilter("[IsActive] = 1");
+
+                    b.HasIndex("LastChangeBy");
+
+                    b.ToTable("EnglishVocabulary", "dbo");
+                });
+
             modelBuilder.Entity("Lexlume.Domain.Entities.Application.ErrorLog", b =>
                 {
                     b.Property<long>("Id")
@@ -47,6 +87,51 @@ namespace Lexlume.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ErrorLog", "dbo");
+                });
+
+            modelBuilder.Entity("Lexlume.Domain.Entities.Application.GermanVocabulary", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Article")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("nvarchar(3)");
+
+                    b.Property<long>("CreatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("DeletedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<long>("LastChangeBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("LastChangeOn")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("DeletedBy");
+
+                    b.HasIndex("IsActive")
+                        .HasFilter("[IsActive] = 1");
+
+                    b.HasIndex("LastChangeBy");
+
+                    b.ToTable("GermanVocabulary", "dbo");
                 });
 
             modelBuilder.Entity("Lexlume.Domain.Entities.Application.User", b =>
@@ -141,6 +226,142 @@ namespace Lexlume.Persistence.Migrations
                     b.ToTable("UserActivityLog", "dbo");
                 });
 
+            modelBuilder.Entity("Lexlume.Domain.Entities.Application.Vocabulary", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("CreatedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long?>("DeletedBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Example")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("LanguageId")
+                        .HasColumnType("int");
+
+                    b.Property<long>("LastChangeBy")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("LastChangeOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("LevelId")
+                        .HasColumnType("int");
+
+                    b.Property<long?>("ParentVocabularyId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("PartOfSpeechId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Word")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("WordTypeId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedBy");
+
+                    b.HasIndex("DeletedBy");
+
+                    b.HasIndex("IsActive")
+                        .HasFilter("[IsActive] = 1");
+
+                    b.HasIndex("LastChangeBy");
+
+                    b.HasIndex("ParentVocabularyId");
+
+                    b.ToTable("Vocabulary", "dbo");
+                });
+
+            modelBuilder.Entity("Lexlume.Domain.Entities.Application.EnglishVocabulary", b =>
+                {
+                    b.HasOne("Lexlume.Domain.Entities.Application.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Lexlume.Domain.Entities.Application.User", "DeletedByUser")
+                        .WithMany()
+                        .HasForeignKey("DeletedBy");
+
+                    b.HasOne("Lexlume.Domain.Entities.Application.Vocabulary", "Vocabulary")
+                        .WithOne("EnglishVocabulary")
+                        .HasForeignKey("Lexlume.Domain.Entities.Application.EnglishVocabulary", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Lexlume.Domain.Entities.Application.User", "LastChangeByUser")
+                        .WithMany()
+                        .HasForeignKey("LastChangeBy")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CreatedByUser");
+
+                    b.Navigation("DeletedByUser");
+
+                    b.Navigation("LastChangeByUser");
+
+                    b.Navigation("Vocabulary");
+                });
+
+            modelBuilder.Entity("Lexlume.Domain.Entities.Application.GermanVocabulary", b =>
+                {
+                    b.HasOne("Lexlume.Domain.Entities.Application.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Lexlume.Domain.Entities.Application.User", "DeletedByUser")
+                        .WithMany()
+                        .HasForeignKey("DeletedBy");
+
+                    b.HasOne("Lexlume.Domain.Entities.Application.Vocabulary", "Vocabulary")
+                        .WithOne("GermanVocabulary")
+                        .HasForeignKey("Lexlume.Domain.Entities.Application.GermanVocabulary", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Lexlume.Domain.Entities.Application.User", "LastChangeByUser")
+                        .WithMany()
+                        .HasForeignKey("LastChangeBy")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CreatedByUser");
+
+                    b.Navigation("DeletedByUser");
+
+                    b.Navigation("LastChangeByUser");
+
+                    b.Navigation("Vocabulary");
+                });
+
             modelBuilder.Entity("Lexlume.Domain.Entities.Application.User", b =>
                 {
                     b.HasOne("Lexlume.Domain.Entities.Application.User", "CreatedByUser")
@@ -177,9 +398,49 @@ namespace Lexlume.Persistence.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Lexlume.Domain.Entities.Application.Vocabulary", b =>
+                {
+                    b.HasOne("Lexlume.Domain.Entities.Application.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Lexlume.Domain.Entities.Application.User", "DeletedByUser")
+                        .WithMany()
+                        .HasForeignKey("DeletedBy");
+
+                    b.HasOne("Lexlume.Domain.Entities.Application.User", "LastChangeByUser")
+                        .WithMany()
+                        .HasForeignKey("LastChangeBy")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Lexlume.Domain.Entities.Application.Vocabulary", "ParentVocabulary")
+                        .WithMany("ChildVocabularies")
+                        .HasForeignKey("ParentVocabularyId");
+
+                    b.Navigation("CreatedByUser");
+
+                    b.Navigation("DeletedByUser");
+
+                    b.Navigation("LastChangeByUser");
+
+                    b.Navigation("ParentVocabulary");
+                });
+
             modelBuilder.Entity("Lexlume.Domain.Entities.Application.User", b =>
                 {
                     b.Navigation("UserActivityLogs");
+                });
+
+            modelBuilder.Entity("Lexlume.Domain.Entities.Application.Vocabulary", b =>
+                {
+                    b.Navigation("ChildVocabularies");
+
+                    b.Navigation("EnglishVocabulary");
+
+                    b.Navigation("GermanVocabulary");
                 });
 #pragma warning restore 612, 618
         }
