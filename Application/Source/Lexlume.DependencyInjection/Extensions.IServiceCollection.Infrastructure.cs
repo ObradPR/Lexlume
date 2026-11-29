@@ -9,6 +9,7 @@ public static partial class Extensions
     private static IServiceCollection InfrastructureServices(this IServiceCollection services)
     {
         services.REMOVED<IExceptionLogger, DbExceptionLogger>();
+        services.REMOVED<IUserActivityLogger, UserActivityLogger>();
 
         return services;
     }

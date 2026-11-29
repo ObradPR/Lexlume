@@ -15,6 +15,8 @@ builder.Services.AddControllers();
 
 builder.Services.AllApplicationServices();
 
+builder.Services.AddMemoryCache();
+
 builder.Services.AddCors(opt =>
 {
     opt.AddPolicy(Constants.CORS_ANGULAR_CLIENT_POLICY, policy =>
@@ -53,9 +55,11 @@ app.UseHttpsRedirection();
 app.UseResponseCompression();
 
 app.UseAuthentication();
-app.UseAuthorization();
 
 app.UseMiddleware<ExceptionMiddleware>();
+app.UseMiddleware<UserActivityMiddleware>();
+
+app.UseAuthorization();
 
 app.MapControllers();
 
