@@ -16,7 +16,6 @@ import { ValidationDirective } from "../../../directives/validation.directive";
   templateUrl: "./register.html",
 })
 export class Register extends BaseValidation implements OnInit {
-  override errors: Record<string, string>;
   form: FormGroup;
   minDob: string;
   maxDob: string;

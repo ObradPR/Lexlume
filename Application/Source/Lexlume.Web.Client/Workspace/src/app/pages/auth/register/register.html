@@ -9,10 +9,10 @@
     (ngSubmit)="onRegister()"
     class="col-xl-3 col-lg-4 col-md-5 col-sm-7 col-10"
   >
-    <fieldset validation [key]="'User'" [errors]="errors">
+    <fieldset validation [key]="'User'" [errors]="errors()">
       <div class="position-relative">
         <label for="username" class="form-label">Username</label>
-        <div class="input-group mb-3" validation [key]="'Username'" [errors]="errors">
+        <div class="input-group mb-3" validation [key]="'Username'" [errors]="errors()">
           <span class="input-group-text" id="username-addon"><i class="fa-solid fa-user"></i></span>
           <input
             type="text"
@@ -28,7 +28,7 @@
 
       <div class="position-relative">
         <label for="fullName" class="form-label">Full Name</label>
-        <div class="input-group mb-3" validation [key]="'FullName'" [errors]="errors">
+        <div class="input-group mb-3" validation [key]="'FullName'" [errors]="errors()">
           <span class="input-group-text" id="fullName-addon"
             ><i class="fa-solid fa-address-card"></i
           ></span>
@@ -46,7 +46,7 @@
 
       <div class="position-relative">
         <label for="email" class="form-label">Email</label>
-        <div class="input-group mb-3" validation [key]="'Email'" [errors]="errors">
+        <div class="input-group mb-3" validation [key]="'Email'" [errors]="errors()">
           <span class="input-group-text" id="email-addon"
             ><i class="fa-solid fa-envelope"></i
           ></span>
@@ -64,7 +64,7 @@
 
       <div class="position-relative">
         <label for="password" class="form-label">Password</label>
-        <div class="input-group mb-3" validation [key]="'Password'" [errors]="errors">
+        <div class="input-group mb-3" validation [key]="'Password'" [errors]="errors()">
           <span class="input-group-text" id="password-addon"><i class="fa-solid fa-lock"></i></span>
           <input
             [type]="showPasswords ? 'text' : 'password'"
@@ -87,7 +87,7 @@
 
       <div class="position-relative">
         <label for="confirmPassword" class="form-label">Confirm Password</label>
-        <div class="input-group mb-3" validation [key]="'ConfirmPassword'" [errors]="errors">
+        <div class="input-group mb-3" validation [key]="'ConfirmPassword'" [errors]="errors()">
           <span class="input-group-text" id="confirmPassword-addon"
             ><i class="fa-solid fa-lock"></i
           ></span>
@@ -112,7 +112,7 @@
 
       <div class="position-relative">
         <label for="dateOfBirth" class="form-label">Date Of Birth</label>
-        <div class="input-group mb-4" validation [key]="'DateOfBirth'" [errors]="errors">
+        <div class="input-group mb-4" validation [key]="'DateOfBirth'" [errors]="errors()">
           <span class="input-group-text" id="dateOfBirth-addon"
             ><i class="fa-solid fa-calendar"></i
           ></span>

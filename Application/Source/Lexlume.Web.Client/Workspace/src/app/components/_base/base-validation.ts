@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject } from "@angular/core";
+import { ChangeDetectorRef, Component, inject, signal } from "@angular/core";
 
 @Component({
   selector: "app-base-validation",
@@ -6,21 +6,23 @@ import { ChangeDetectorRef, Component, inject } from "@angular/core";
   template: "",
 })
 export abstract class BaseValidation {
-  abstract errors: Record<string, string>;
+  errors = signal<Record<string, string>>({});
 
-  protected changeDetectorRef = inject(ChangeDetectorRef);
+  protected setErrors(ex: any): void {
+    const validationErrors = ex?.error?.errors;
 
-  protected setErrors(ex: any) {
-    if (ex?.error?.errors?.length) {
-      this.errors = {};
-      for (const err of ex.error.errors) this.errors[err.key] = err.value;
+    if (!validationErrors?.length) return;
 
-      this.changeDetectorRef.markForCheck();
+    const errors: Record<string, string> = {};
+
+    for (const err of validationErrors) {
+      errors[err.key] = err.value;
     }
+
+    this.errors.set(errors);
   }
 
-  protected cleanErrors() {
-    this.errors = {};
-    this.changeDetectorRef.markForCheck();
+  protected cleanErrors(): void {
+    this.errors.set({});
   }
 }
