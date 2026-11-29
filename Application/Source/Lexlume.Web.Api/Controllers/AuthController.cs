@@ -32,7 +32,7 @@ public class AuthController(IMediator mediator, ICookieService cookieService) : 
 
     [HttpPost]
     [AngularMethod(typeof(BaseResponseWrapper))]
-    public async Task<IActionResult> Login([FromBody] LoginDto data)
+    public async Task<IActionResult> LogIn([FromBody] LoginDto data)
     {
         var result = await Mediator.Send(new LoginCommand(data));
 

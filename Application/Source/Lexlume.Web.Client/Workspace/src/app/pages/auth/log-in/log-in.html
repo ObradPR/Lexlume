@@ -1,0 +1,55 @@
+<div class="col-12 d-flex flex-column justify-content-between align-items-center p-3">
+  <div class="text-center mb-3">
+    <h1>Log In</h1>
+    <p>Need an account? <a routerLink="/auth/register">Register</a></p>
+  </div>
+
+  <form
+    [formGroup]="form"
+    (ngSubmit)="onLogin()"
+    class="col-xl-3 col-lg-4 col-md-5 col-sm-7 col-10"
+  >
+    <fieldset validation [key]="'User'" [errors]="errors()">
+      <div class="position-relative">
+        <label for="username" class="form-label">Username</label>
+        <div class="input-group mb-3" validation [key]="'Username'" [errors]="errors()">
+          <span class="input-group-text" id="username-addon"><i class="fa-solid fa-user"></i></span>
+          <input
+            type="text"
+            class="form-control"
+            id="username"
+            placeholder="Username"
+            aria-label="Username"
+            aria-describedby="username-addon"
+            formControlName="username"
+          />
+        </div>
+      </div>
+
+      <div class="position-relative">
+        <label for="password" class="form-label">Password</label>
+        <div class="input-group mb-4" validation [key]="'Password'" [errors]="errors()">
+          <span class="input-group-text" id="password-addon"><i class="fa-solid fa-lock"></i></span>
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            class="form-control"
+            id="password"
+            placeholder="Password"
+            aria-label="Password"
+            aria-describedby="password-addon"
+            formControlName="password"
+          />
+          <span
+            class="input-group-text password-toggle"
+            id="password-addon"
+            (click)="togglePasswordVisibility()"
+          >
+            <i class="fa-solid" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+          </span>
+        </div>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="btn btn-primary col-12">Log In</button>
+  </form>
+</div>

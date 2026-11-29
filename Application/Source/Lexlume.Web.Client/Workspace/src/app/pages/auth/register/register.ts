@@ -2,14 +2,13 @@ import { CommonModule } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { RouterLink } from "@angular/router";
-import { BaseValidation } from "../../../components/_base/base-validation";
-import { LoaderService } from "../../../services/loader.service";
-import { ToastService } from "../../../services/toast.service";
-import { AuthController } from "../../../_generated/services";
 import { DateTime } from "luxon";
 import { IRegistrationDto } from "../../../_generated/interfaces";
+import { AuthController } from "../../../_generated/services";
+import { BaseValidation } from "../../../components/_base/base-validation";
 import { ValidationDirective } from "../../../directives/validation.directive";
 import { AuthService } from "../../../services/auth.service";
+import { LoaderService } from "../../../services/loader.service";
 
 @Component({
   selector: "app-register",
@@ -26,7 +25,6 @@ export class Register extends BaseValidation implements OnInit {
   constructor(
     private fb: FormBuilder,
 
-    private toastService: ToastService,
     private loaderService: LoaderService,
     private authService: AuthService,
 
