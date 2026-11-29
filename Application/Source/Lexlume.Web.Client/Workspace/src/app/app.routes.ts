@@ -1,6 +1,7 @@
 import { Routes } from "@angular/router";
 import { RouteConstants } from "./constants";
 import { authGuard } from "./guards/auth.guard";
+import { adminGuard } from "./guards/admin.guard";
 
 export const routes: Routes = [
   {
@@ -14,6 +15,12 @@ export const routes: Routes = [
         pathMatch: "full",
       },
     ],
+  },
+  {
+    path: RouteConstants.ROUTE_ADMIN,
+    title: RouteConstants.TITLE_ADMIN,
+    loadComponent: () => import("./pages/admin/admin").then((_) => _.Admin),
+    canActivate: [authGuard, adminGuard],
   },
 
   //
