@@ -9,6 +9,7 @@ public static partial class Extensions
     private static IServiceCollection InfrastructureServices(this IServiceCollection services)
     {
         services.AddTransient<IExceptionLogger, DbExceptionLogger>();
+        services.AddTransient<IUserActivityLogger, UserActivityLogger>();
 
         return services;
     }
