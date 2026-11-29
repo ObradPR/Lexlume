@@ -28,6 +28,19 @@ import { IAuthenticatedUserDto } from './interfaces';
 		.pipe(map(response => response.body));
 		
 	}
+	public LogOut() : Observable<IBaseResponseWrapper | null>
+	{
+		return this.httpClient.post<IBaseResponseWrapper>(
+		this.settingsService.createApiUrl('Auth/LogOut'),
+		null,
+		{
+			responseType: 'json',
+			observe: 'response',
+			withCredentials: true
+		})
+		.pipe(map(response => response.body));
+		
+	}
 	constructor (httpClient: HttpClient, settingsService: SettingsService)
 	{
 		super(httpClient, settingsService);
