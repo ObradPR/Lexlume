@@ -27,7 +27,7 @@ export class AuthService {
   ) {}
 
   onSuccessfullAuthentication() {
-    this.toastService.showSuccess("Success", "Successfully authenticated");
+    this.toastService.success("Successfully authenticated");
     this.hasLoadedCurrentUser.set(false);
     this.router.navigateByUrl(RouteConstants.ROUTE_HOME);
   }
@@ -41,6 +41,7 @@ export class AuthService {
     return this.userController.GetCurrent().pipe(
       map((response) => {
         if (!response) {
+          this.toastService.danger();
           throw new Error("Current user response was empty.");
         }
 
@@ -78,7 +79,10 @@ export class AuthService {
 
         this.router.navigateByUrl(`/${RouteConstants.ROUTE_AUTH}/${RouteConstants.ROUTE_LOG_IN}`);
       })
-      .catch((ex) => console.error("Logout failed", ex))
+      .catch((ex) => {
+        this.toastService.danger("Logout failed");
+        console.error("Logout failed", ex);
+      })
       .finally(() => this.loaderService.hidePageLoader());
   }
 }

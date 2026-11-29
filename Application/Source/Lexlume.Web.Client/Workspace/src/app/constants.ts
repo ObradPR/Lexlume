@@ -3,10 +3,10 @@ export class Constants {
   static REGEX_PASSWORD = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^a-zA-Z0-9]).{8,}$/;
 
   // Messages
-  static SUCCESS = "Success";
   static SUCCESS_MESSAGE = "Successfully done.";
-  static FAILED = "Failed";
-  static FAILED_INPUT_MESSAGE = "Check your input!";
+  static WARNING_MESSAGE = "Please check your input.";
+  static DANGER_MESSAGE = "Something went wrong.";
+  static INFO_MESSAGE = "Information.";
 
   // Errors
   static ERROR_BAD_REQUEST = "Bad request";
