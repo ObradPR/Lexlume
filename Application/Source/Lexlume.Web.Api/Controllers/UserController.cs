@@ -1,4 +1,4 @@
-﻿using Lexlume.Application.Dtos.Users;
+﻿using Lexlume.Application.Identity.Dtos;
 using Lexlume.Domain.Common;
 using Lexlume.Domain.Interfaces;
 using Lexlume.Web.Api.Controllers._Base;

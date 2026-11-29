@@ -39,6 +39,7 @@ public static partial class Extensions
         services.AddAuthorization();
 
         services.AddScoped<IUserManager, UserManager>();
+        services.AddScoped<ICookieService, CookieService>();
 
         return services;
     }

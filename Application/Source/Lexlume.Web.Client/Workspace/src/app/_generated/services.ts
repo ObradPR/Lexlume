@@ -7,7 +7,6 @@ import { IBaseResponseWrapper } from './interfaces';
 import { IRegistrationDto } from './interfaces';
 import { ILoginDto } from './interfaces';
 import { IResponseWrapper } from './interfaces';
-import { IAuthenticatedUserDto } from './interfaces';
 
 @Injectable({ providedIn: 'root' }) export abstract class BaseController
 {
@@ -63,9 +62,9 @@ import { IAuthenticatedUserDto } from './interfaces';
 }
 @Injectable({ providedIn: 'root' }) export class UserController extends BaseController
 {
-	public GetCurrent() : Observable<IResponseWrapper<IAuthenticatedUserDto> | null>
+	public GetCurrent() : Observable<IResponseWrapper<any> | null>
 	{
-		return this.httpClient.get<IResponseWrapper<IAuthenticatedUserDto>>(
+		return this.httpClient.get<IResponseWrapper<any>>(
 		this.settingsService.createApiUrl('User/GetCurrent'),
 		{
 			responseType: 'json',
