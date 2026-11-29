@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { IBaseResponseWrapper } from './interfaces';
 import { IRegistrationDto } from './interfaces';
+import { ILoginDto } from './interfaces';
 import { IResponseWrapper } from './interfaces';
 import { IAuthenticatedUserDto } from './interfaces';
 
@@ -19,6 +20,20 @@ import { IAuthenticatedUserDto } from './interfaces';
 		const body = <any>data;
 		return this.httpClient.post<IBaseResponseWrapper>(
 		this.settingsService.createApiUrl('Auth/Registration'),
+		body,
+		{
+			responseType: 'json',
+			observe: 'response',
+			withCredentials: true
+		})
+		.pipe(map(response => response.body));
+		
+	}
+	public Login(data: ILoginDto) : Observable<IBaseResponseWrapper | null>
+	{
+		const body = <any>data;
+		return this.httpClient.post<IBaseResponseWrapper>(
+		this.settingsService.createApiUrl('Auth/Login'),
 		body,
 		{
 			responseType: 'json',

@@ -7,6 +7,11 @@ export interface IAuthenticatedUserDto
 	email: string;
 	roleId: eSystemRole;
 }
+export interface ILoginDto
+{
+	username: string;
+	password: string;
+}
 export interface IRegistrationDto
 {
 	fullName: string;
