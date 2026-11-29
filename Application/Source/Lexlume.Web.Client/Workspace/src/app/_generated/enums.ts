@@ -1,5 +1,5 @@
 export enum eSystemRole {
-	Studnet = 1,
+	Student = 1,
 	Admin = 2
 }
 export enum eUserGender {

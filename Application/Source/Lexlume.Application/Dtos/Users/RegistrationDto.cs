@@ -31,6 +31,6 @@ public class RegistrationDto
         user.Email = Email;
         user.Password = userManager.HashPassword(Password);
         user.DateOfBirth = DateOfBirth;
-        user.SystemRoleId = eSystemRole.Studnet;
+        user.SystemRoleId = eSystemRole.Student;
     }
 }
