@@ -27,6 +27,10 @@
   color: #3d4349;
 }
 
+.toast-leaving {
+  animation: toast-exit 0.2s ease-in forwards;
+}
+
 @keyframes toast-enter {
   from {
     opacity: 0;
@@ -36,5 +40,17 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes toast-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(10px);
   }
 }

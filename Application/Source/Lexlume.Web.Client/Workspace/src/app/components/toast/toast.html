@@ -1,6 +1,9 @@
 <div class="toast-container">
   @for (toast of toastService.toasts(); track toast.id) {
-    <div class="toast-message" [ngClass]="'bg-' + toast.type">
+    <div
+      class="toast-message"
+      [ngClass]="['bg-' + toast.type, toast.isLeaving ? 'toast-leaving' : '']"
+    >
       {{ toast.message }}
     </div>
   }

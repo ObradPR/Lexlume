@@ -12,6 +12,7 @@ export interface ToastMessage {
   id: string;
   message: string;
   type: ToastType;
+  isLeaving?: boolean;
 }
 
 @Injectable({
@@ -51,13 +52,19 @@ export class ToastService {
   }
 
   private removeToast(id: string): void {
-    this._toasts.update((toasts) => toasts.filter((toast) => toast.id !== id));
+    this._toasts.update((toasts) =>
+      toasts.map((toast) => (toast.id === id ? { ...toast, isLeaving: true } : toast)),
+    );
 
-    const nextToast = this._queue.shift();
+    setTimeout(() => {
+      this._toasts.update((toasts) => toasts.filter((toast) => toast.id !== id));
 
-    if (nextToast) {
-      this.addToast(nextToast);
-    }
+      const nextToast = this._queue.shift();
+
+      if (nextToast) {
+        this.addToast(nextToast);
+      }
+    }, 200);
   }
 
   // methods - general
