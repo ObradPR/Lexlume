@@ -6,7 +6,9 @@ using Lexlume.Web.Api.ReinforcedTypings.Generator;
 using MediatR;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Net;
 using System.Security.Claims;
 
 namespace Lexlume.Web.Api.Controllers;
@@ -49,5 +51,16 @@ public class AuthController(IMediator mediator) : BaseController(mediator)
             });
 
         return Result(new());
+    }
+
+    [HttpPost]
+    [AngularMethod(typeof(BaseResponseWrapper))]
+    [Authorize]
+    public async Task<IActionResult> LogOut()
+    {
+        await HttpContext.SignOutAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme);
+
+        return Result(new(error: null, code: HttpStatusCode.NoContent));
     }
 }
