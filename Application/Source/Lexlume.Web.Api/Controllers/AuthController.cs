@@ -21,8 +21,40 @@ public class AuthController(IMediator mediator) : BaseController(mediator)
     {
         var result = await Mediator.Send(new RegistrationCommand(data));
 
-        // Check whether registration succeeded.
-        // Use the appropriate success/error property from your wrapper.
+        var user = result.Data;
+
+        var claims = new List<Claim>
+        {
+            new(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new(ClaimTypes.Name, user.Username),
+            new(ClaimTypes.Email, user.Email)
+        };
+
+        claims.AddRange(new Claim(ClaimTypes.Role, user.RoleId.ToString()));
+
+        var identity = new ClaimsIdentity(
+            claims,
+            CookieAuthenticationDefaults.AuthenticationScheme);
+
+        var principal = new ClaimsPrincipal(identity);
+
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            principal,
+            new AuthenticationProperties
+            {
+                IsPersistent = true,
+                AllowRefresh = true
+            });
+
+        return Result(new());
+    }
+
+    [HttpPost]
+    [AngularMethod(typeof(BaseResponseWrapper))]
+    public async Task<IActionResult> Login([FromBody] LoginDto data)
+    {
+        var result = await Mediator.Send(new LoginCommand(data));
 
         var user = result.Data;
 
