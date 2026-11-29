@@ -25,6 +25,17 @@ public class User : BaseIndexAuditedDomain<User, long>, IConfigurableEntity
     public eSystemRole SystemRoleId { get; set; }
 
     //
+    // Relationships
+    //
+
+    #region Relationships
+
+    [InverseProperty(nameof(UserActivityLog.User))]
+    public virtual ICollection<UserActivityLog> UserActivityLogs { get; set; } = [];
+
+    #endregion Relationships
+
+    //
     // Indexes
     //
 

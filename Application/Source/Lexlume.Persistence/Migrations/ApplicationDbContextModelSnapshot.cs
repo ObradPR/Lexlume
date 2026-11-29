@@ -120,6 +120,27 @@ namespace Lexlume.Persistence.Migrations
                     b.ToTable("User", "dbo");
                 });
 
+            modelBuilder.Entity("Lexlume.Domain.Entities.Application.UserActivityLog", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("RecordDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserActivityLog", "dbo");
+                });
+
             modelBuilder.Entity("Lexlume.Domain.Entities.Application.User", b =>
                 {
                     b.HasOne("Lexlume.Domain.Entities.Application.User", "CreatedByUser")
@@ -143,6 +164,22 @@ namespace Lexlume.Persistence.Migrations
                     b.Navigation("DeletedByUser");
 
                     b.Navigation("LastChangeByUser");
+                });
+
+            modelBuilder.Entity("Lexlume.Domain.Entities.Application.UserActivityLog", b =>
+                {
+                    b.HasOne("Lexlume.Domain.Entities.Application.User", "User")
+                        .WithMany("UserActivityLogs")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Lexlume.Domain.Entities.Application.User", b =>
+                {
+                    b.Navigation("UserActivityLogs");
                 });
 #pragma warning restore 612, 618
         }
