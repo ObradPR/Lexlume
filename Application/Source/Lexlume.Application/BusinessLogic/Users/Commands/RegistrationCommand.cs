@@ -1,4 +1,5 @@
 ﻿using Lexlume.Application.Dtos.Users;
+using Lexlume.Application.Identity.Dtos;
 using Lexlume.Application.Identity.Interfaces;
 using Lexlume.Common.Extensions;
 using Lexlume.Common.Resources;

@@ -1,11 +1,8 @@
-import { eSystemRole } from './enums';
-
-export interface IAuthenticatedUserDto
+export interface IEnumProvider
 {
 	id: number;
-	username: string;
-	email: string;
-	roleId: eSystemRole;
+	name: string;
+	description: string;
 }
 export interface ILoginDto
 {
@@ -20,12 +17,6 @@ export interface IRegistrationDto
 	password: string;
 	confirmPassword: string;
 	dateOfBirth?: Date | null;
-}
-export interface IEnumProvider
-{
-	id: number;
-	name: string;
-	description: string;
 }
 export interface IPagingResult<TEntity>
 {

@@ -1,6 +1,6 @@
 ﻿using Lexlume.Domain.Enums;
 
-namespace Lexlume.Application.Dtos.Users;
+namespace Lexlume.Application.Identity.Dtos;
 
 public class AuthenticatedUserDto
 {
