@@ -71,9 +71,7 @@ public partial class ApplicationDbContext : DbContext, IDatabaseContext
         {
             var entity = entityEntry.Entity;
 
-            var lastChangeByProperty = entityEntry.Property(_ => _.LastChangeBy);
-
-            if (lastChangeByProperty.IsModified)
+            if (!entityEntry.Property(x => x.LastChangeBy).IsModified)
                 entity.LastChangeBy = userId;
 
             entity.LastChangeOn = now;
