@@ -3,7 +3,7 @@ import { Router } from "@angular/router";
 import { RouteConstants } from "../constants";
 import { ToastService } from "./toast.service";
 import { IAuthenticatedUserDto } from "../_generated/interfaces";
-import { UserController } from "../_generated/services";
+import { AuthController, UserController } from "../_generated/services";
 import { LoaderService } from "./loader.service";
 import { catchError, finalize, map, Observable, of, tap, throwError } from "rxjs";
 import { HttpErrorResponse } from "@angular/common/http";
@@ -23,6 +23,7 @@ export class AuthService {
     private loaderService: LoaderService,
 
     private userController: UserController,
+    private authController: AuthController,
   ) {}
 
   onSuccessfullAuthentication() {
@@ -64,5 +65,20 @@ export class AuthService {
 
       finalize(() => this.loaderService.hidePageLoader()),
     );
+  }
+
+  logout(): void {
+    this.loaderService.showPageLoader();
+    this.authController
+      .LogOut()
+      .toPromise()
+      .then((_) => {
+        this.currentUserSource.set(null);
+        this.hasLoadedCurrentUser.set(true);
+
+        this.router.navigateByUrl(`/${RouteConstants.ROUTE_AUTH}/${RouteConstants.ROUTE_LOG_IN}`);
+      })
+      .catch((ex) => console.error("Logout failed", ex))
+      .finally(() => this.loaderService.hidePageLoader());
   }
 }

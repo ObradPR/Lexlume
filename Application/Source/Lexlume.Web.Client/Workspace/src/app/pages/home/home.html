@@ -1,1 +1,11 @@
-<h1>home works!</h1>
+<header class="d-flex justify-content-between align-items-center px-4 py-3 border-bottom">
+  <a routerLink="/" class="text-decoration-none fw-bold fs-4 text-primary"> Lexlume </a>
+
+  <button
+    type="button"
+    class="btn btn-link text-decoration-none text-danger"
+    (click)="authService.logout()"
+  >
+    Log out
+  </button>
+</header>
