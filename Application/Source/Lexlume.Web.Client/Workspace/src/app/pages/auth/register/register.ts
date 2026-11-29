@@ -9,6 +9,7 @@ import { AuthController } from "../../../_generated/services";
 import { DateTime } from "luxon";
 import { IRegistrationDto } from "../../../_generated/interfaces";
 import { ValidationDirective } from "../../../directives/validation.directive";
+import { AuthService } from "../../../services/auth.service";
 
 @Component({
   selector: "app-register",
@@ -27,6 +28,7 @@ export class Register extends BaseValidation implements OnInit {
 
     private toastService: ToastService,
     private loaderService: LoaderService,
+    private authService: AuthService,
 
     private authController: AuthController,
   ) {
@@ -59,9 +61,7 @@ export class Register extends BaseValidation implements OnInit {
       .Registration(data)
       .toPromise()
       .then((_) => {
-        if (_?.isSuccess) {
-          this.toastService.showSuccess("Success", "Successfully registered");
-        }
+        if (_?.isSuccess) this.authService.onSuccessfullAuthentication();
       })
       .catch((ex) => this.setErrors(ex))
       .finally(() => this.loaderService.hidePageLoader());

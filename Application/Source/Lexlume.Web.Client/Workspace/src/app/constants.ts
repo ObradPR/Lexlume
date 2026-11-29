@@ -38,6 +38,6 @@ export class RouteConstants {
   static TITLE_ADMIN = "Admin";
 
   // Pages
-  static ROUTE_HOME = "user/:username";
+  static ROUTE_HOME = "";
   static TITLE_HOME = "Home | " + this.TITLE;
 }

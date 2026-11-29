@@ -1,5 +1,6 @@
 ﻿using Lexlume.Application.BusinessLogic.Users.Commands;
 using Lexlume.Application.Dtos.Users;
+using Lexlume.Common.Extensions;
 using Lexlume.Domain.Common;
 using Lexlume.Web.Api.Controllers._Base;
 using Lexlume.Web.Api.ReinforcedTypings.Generator;
@@ -31,7 +32,7 @@ public class AuthController(IMediator mediator) : BaseController(mediator)
             new(ClaimTypes.Email, user.Email)
         };
 
-        claims.AddRange(new Claim(ClaimTypes.Role, user.Role));
+        claims.AddRange(new Claim(ClaimTypes.Role, user.RoleId.GetDescription()));
 
         var identity = new ClaimsIdentity(
             claims,

@@ -5,6 +5,8 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { IBaseResponseWrapper } from './interfaces';
 import { IRegistrationDto } from './interfaces';
+import { IResponseWrapper } from './interfaces';
+import { IAuthenticatedUserDto } from './interfaces';
 
 @Injectable({ providedIn: 'root' }) export abstract class BaseController
 {
@@ -18,6 +20,25 @@ import { IRegistrationDto } from './interfaces';
 		return this.httpClient.post<IBaseResponseWrapper>(
 		this.settingsService.createApiUrl('Auth/Registration'),
 		body,
+		{
+			responseType: 'json',
+			observe: 'response',
+			withCredentials: true
+		})
+		.pipe(map(response => response.body));
+		
+	}
+	constructor (httpClient: HttpClient, settingsService: SettingsService)
+	{
+		super(httpClient, settingsService);
+	}
+}
+@Injectable({ providedIn: 'root' }) export class UserController extends BaseController
+{
+	public GetCurrent() : Observable<IResponseWrapper<IAuthenticatedUserDto> | null>
+	{
+		return this.httpClient.get<IResponseWrapper<IAuthenticatedUserDto>>(
+		this.settingsService.createApiUrl('User/GetCurrent'),
 		{
 			responseType: 'json',
 			observe: 'response',
