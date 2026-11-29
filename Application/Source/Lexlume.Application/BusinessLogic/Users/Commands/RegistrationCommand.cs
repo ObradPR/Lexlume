@@ -39,7 +39,7 @@ public class RegistrationCommand(RegistrationDto user) : IRequest<ResponseWrappe
                 Id = model.Id,
                 Username = model.Username,
                 Email = model.Email,
-                Role = model.SystemRoleId.GetDescription(),
+                RoleId = model.SystemRoleId,
             });
         }
     }

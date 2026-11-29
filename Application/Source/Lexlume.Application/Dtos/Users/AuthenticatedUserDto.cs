@@ -1,4 +1,6 @@
-﻿namespace Lexlume.Application.Dtos.Users;
+﻿using Lexlume.Domain.Enums;
+
+namespace Lexlume.Application.Dtos.Users;
 
 public class AuthenticatedUserDto
 {
@@ -8,5 +10,5 @@ public class AuthenticatedUserDto
 
     public string Email { get; set; } = string.Empty;
 
-    public string Role { get; set; } = string.Empty;
+    public eSystemRole RoleId { get; set; }
 }

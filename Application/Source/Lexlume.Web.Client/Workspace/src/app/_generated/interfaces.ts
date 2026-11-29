@@ -1,9 +1,11 @@
+import { eSystemRole } from './enums';
+
 export interface IAuthenticatedUserDto
 {
 	id: number;
 	username: string;
 	email: string;
-	role: string;
+	roleId: eSystemRole;
 }
 export interface IRegistrationDto
 {

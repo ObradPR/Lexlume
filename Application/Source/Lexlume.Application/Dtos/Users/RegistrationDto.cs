@@ -6,7 +6,7 @@ namespace Lexlume.Application.Dtos.Users;
 
 public class RegistrationDto
 {
-    [Display(Name = "Full name")]
+    [Display(Name = "Full Name")]
     public string FullName { get; set; }
 
     public string Username { get; set; }
@@ -15,10 +15,10 @@ public class RegistrationDto
 
     public string Password { get; set; }
 
-    [Display(Name = "Confirm password")]
+    [Display(Name = "Confirm Password")]
     public string ConfirmPassword { get; set; }
 
-    [Display(Name = "Date of birth")]
+    [Display(Name = "Date of Birth")]
     public DateTime? DateOfBirth { get; set; }
 
     // methods

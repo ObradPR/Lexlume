@@ -1,0 +1,68 @@
+import { computed, Injectable, signal } from "@angular/core";
+import { Router } from "@angular/router";
+import { RouteConstants } from "../constants";
+import { ToastService } from "./toast.service";
+import { IAuthenticatedUserDto } from "../_generated/interfaces";
+import { UserController } from "../_generated/services";
+import { LoaderService } from "./loader.service";
+import { catchError, finalize, map, Observable, of, tap, throwError } from "rxjs";
+import { HttpErrorResponse } from "@angular/common/http";
+
+@Injectable({
+  providedIn: "root",
+})
+export class AuthService {
+  currentUserSource = signal<IAuthenticatedUserDto | null>(null);
+  isAuthenticated = computed(() => !!this.currentUserSource());
+
+  private hasLoadedCurrentUser = signal(false);
+
+  constructor(
+    private router: Router,
+    private toastService: ToastService,
+    private loaderService: LoaderService,
+
+    private userController: UserController,
+  ) {}
+
+  onSuccessfullAuthentication() {
+    this.toastService.showSuccess("Success", "Successfully authenticated");
+    this.hasLoadedCurrentUser.set(false);
+    this.router.navigateByUrl(RouteConstants.ROUTE_HOME);
+  }
+
+  loadCurrentUser(): Observable<IAuthenticatedUserDto | null> {
+    if (this.hasLoadedCurrentUser()) {
+      return of(this.currentUserSource());
+    }
+
+    this.loaderService.showPageLoader();
+    return this.userController.GetCurrent().pipe(
+      map((response) => {
+        if (!response) {
+          throw new Error("Current user response was empty.");
+        }
+
+        return response.data;
+      }),
+
+      tap((user) => {
+        this.currentUserSource.set(user);
+        this.hasLoadedCurrentUser.set(true);
+      }),
+
+      catchError((error: HttpErrorResponse) => {
+        if (error.status === 401) {
+          this.currentUserSource.set(null);
+          this.hasLoadedCurrentUser.set(true);
+
+          return of(null);
+        }
+
+        return throwError(() => error);
+      }),
+
+      finalize(() => this.loaderService.hidePageLoader()),
+    );
+  }
+}
