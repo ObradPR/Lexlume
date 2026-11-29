@@ -25,6 +25,13 @@ export class Constants {
 export class RouteConstants {
   static TITLE = "Lexlume";
 
+  // Error Pages
+  static ROUTE_NOT_FOUND = "not-found";
+  static TITLE_NOT_FOUND = "Not Found | " + this.TITLE;
+
+  static ROUTE_UNAUTHORIZED = "unauthorized";
+  static TITLE_UNAUTHORIZED = "Unauthorized | " + this.TITLE;
+
   // Auth
   static ROUTE_AUTH = "auth";
 

@@ -40,4 +40,23 @@ export const routes: Routes = [
       },
     ],
   },
+
+  ///
+  /// Error Pages
+  ///
+  {
+    path: RouteConstants.ROUTE_NOT_FOUND,
+    title: RouteConstants.TITLE_NOT_FOUND,
+    loadComponent: () => import("./pages/error/not-found").then((_) => _.NotFound),
+  },
+  {
+    path: RouteConstants.ROUTE_UNAUTHORIZED,
+    title: RouteConstants.TITLE_UNAUTHORIZED,
+    loadComponent: () => import("./pages/error/unauthorized").then((_) => _.Unauthorized),
+  },
+  {
+    path: "**",
+    redirectTo: RouteConstants.ROUTE_NOT_FOUND,
+    pathMatch: "full",
+  },
 ];
