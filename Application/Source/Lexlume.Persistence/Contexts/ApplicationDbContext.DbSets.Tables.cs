@@ -11,4 +11,10 @@ public partial class ApplicationDbContext : IDatabaseContext
     public virtual DbSet<User> Users { get; set; }
 
     public virtual DbSet<UserActivityLog> UserActivityLogs { get; set; }
+
+    public virtual DbSet<Vocabulary> Vocabularies { get; set; }
+
+    public virtual DbSet<GermanVocabulary> GermanVocabularies { get; set; }
+
+    public virtual DbSet<EnglishVocabulary> EnglishVocabularies { get; set; }
 }

@@ -13,6 +13,12 @@ public interface IDatabaseContext
 
     DbSet<UserActivityLog> UserActivityLogs { get; set; }
 
+    DbSet<Vocabulary> Vocabularies { get; set; }
+
+    DbSet<GermanVocabulary> GermanVocabularies { get; set; }
+
+    DbSet<EnglishVocabulary> EnglishVocabularies { get; set; }
+
     // methods
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
