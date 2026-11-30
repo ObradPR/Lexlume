@@ -1,1 +1,24 @@
-<p>admin-vocabulary works!</p>
+<div class="col-md-3 col-4 p-3">
+  <select
+    class="form-select"
+    [value]="selectedLanguageId ?? ''"
+    (change)="onLanguageChange($event)"
+  >
+    <option value="" disabled>Select a language</option>
+
+    @for (language of providers.getLanguages(); track language.id) {
+      <option [value]="language.id">
+        {{ language.description }}
+      </option>
+    }
+  </select>
+</div>
+<div class="px-3">
+  @if (selectedLanguageId !== null) {
+    @if (selectedLanguageId === languages.German) {
+      <app-admin-vocabulary-german></app-admin-vocabulary-german>
+    }
+  } @else {
+    Please select a language
+  }
+</div>

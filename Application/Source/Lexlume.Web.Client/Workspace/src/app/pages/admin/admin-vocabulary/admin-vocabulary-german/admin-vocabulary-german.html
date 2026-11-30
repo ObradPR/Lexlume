@@ -1,0 +1,76 @@
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Article</th>
+      <th>Word</th>
+      <th>Part of Speech</th>
+      <th>Word Type</th>
+      <th>CEFR</th>
+      <th>Example</th>
+      <th class="text-center">Edit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr [formGroup]="form">
+      <td>
+        <input type="number" class="form-control" id="id" placeholder="1" formControlName="id" />
+      </td>
+      <td colspan="2">
+        <input
+          type="search"
+          class="form-control"
+          id="filter"
+          placeholder="Search..."
+          formControlName="filter"
+        />
+      </td>
+      <td>
+        <select id="partOfSpeech" class="form-select" formControlName="partOfSpeechId">
+          @for (item of providers.getPartOfSpeeches(); track $index) {
+            <option [ngValue]="item.id">{{ item.description }}</option>
+          }
+        </select>
+      </td>
+      <td>
+        <select id="wordType" class="form-select" formControlName="wordTypeId">
+          @for (item of providers.getWordTypes(); track $index) {
+            <option [ngValue]="item.id">{{ item.description }}</option>
+          }
+        </select>
+      </td>
+      <td>
+        <select id="level" class="form-select" formControlName="levelId">
+          @for (item of providers.getCEFRLevels(); track $index) {
+            <option [ngValue]="item.id">{{ item.name }}</option>
+          }
+        </select>
+      </td>
+    </tr>
+    @for (item of vocabulary.data; track $index; let idx = $index) {
+      <tr [ngClass]="{ 'odd-row': idx % 2 !== 0 }">
+        <td>{{ item.id }}</td>
+        <td>{{ item?.article }}</td>
+        <td>{{ item.word }}</td>
+        <td>{{ item.partOfSpeechId | enumName: "partOfSpeech" }}</td>
+        <td>{{ item.wordTypeId | enumName: "wordType" }}</td>
+        <td>{{ item.levelId | enumName: "CEFRLevels" }}</td>
+        <td>{{ item.example }}</td>
+        <td class="text-center">
+          <button class="btn btn-sm btn-primary" (click)="onEditVocabulary(item)">
+            <i class="fa-solid fa-pen-to-square"></i> Edit
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+<div class="flex justify-content-center">
+  <p-paginator
+    (onPageChange)="onPageChange($event)"
+    [first]="first"
+    [rows]="rows"
+    [totalRecords]="vocabulary.total"
+    [showFirstLastIcon]="false"
+  />
+</div>

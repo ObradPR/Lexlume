@@ -1,5 +1,27 @@
+import { eLanguage } from './enums';
+import { ePartOfSpeech } from './enums';
+import { eWordType } from './enums';
+import { eCEFRLevel } from './enums';
 import { eSystemRole } from './enums';
 
+export interface IBaseDto
+{
+	id: number;
+}
+export interface IGermanVocabularyDto extends IVocabularyDto
+{
+	article: string;
+}
+export interface IVocabularyDto extends IBaseDto
+{
+	languageId: eLanguage;
+	word: string;
+	partOfSpeechId: ePartOfSpeech;
+	wordTypeId: eWordType;
+	parentVocabularyId?: number;
+	example: string;
+	levelId: eCEFRLevel;
+}
 export interface IEnumProvider
 {
 	id: number;
@@ -45,6 +67,13 @@ export interface ISortingOptions
 	field: string;
 	dir: string;
 	desc: boolean;
+}
+export interface IVocabularySearchOptions extends ISearchOptions
+{
+	id?: number;
+	partOfSpeechId?: ePartOfSpeech;
+	wordTypeId?: eWordType;
+	levelId?: eCEFRLevel;
 }
 export interface IBaseResponseWrapper
 {
