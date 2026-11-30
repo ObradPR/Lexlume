@@ -96,14 +96,13 @@ public static class FluentConfiguration
             _interfaceConfiguration
             );
 
-        //builder.ExportAsInterfaces(
-        //    Assembly.GetAssembly(typeof(Domain.Searches.SearchOptions)).ExportedTypes
-        //    .Where(i => i.Namespace.StartsWith($"{Constants.SOLUTION_NAME}.Domain.Searches") && i.IsClass)
-        //    .OrderBy(i => i.Name != nameof(Domain.Searches.SearchOptions))
-        //    .ThenBy(i => i.Name)
-        //    .ToArray(),
-        //    _interfaceConfiguration
-        //    );
+        builder.ExportAsInterfaces(
+            Assembly.GetAssembly(typeof(Domain.Searches.VocabularySearchOptions)).ExportedTypes
+            .Where(i => i.Namespace.StartsWith($"{Constants.SOLUTION_NAME}.Domain.Searches") && i.IsClass)
+            .OrderBy(i => i.Name)
+            .ToArray(),
+            _interfaceConfiguration
+            );
 
         builder.ExportAsInterfaces(
             Assembly.GetAssembly(typeof(Domain.Common.BaseResponseWrapper)).ExportedTypes
